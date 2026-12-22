@@ -8,6 +8,10 @@ Petit projet d'examen JavaScript réalisé dans le cadre de mes études à l'OFP
 - CSS
 - JavaScript
 
+## Aperçu
+
+![Capture d'écran de l'atelier Regex](./screenshots/atelier-regex.png)
+
 ## À propos
 
 L'IA a été utilisée pour m'aider à créer le style CSS, avec l'autorisation du formateur. Le projet met en pratique la validation de formulaires en JavaScript avec des expressions régulières.
