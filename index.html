@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Un petit TP pour découvrir les expressions régulières en JavaScript.">
+  <title>Atelier Regex — Gestion des étudiants</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Atelier Regex, accueil">
+      <span class="brand-mark" aria-hidden="true">.*</span>
+      <span>atelier<span class="brand-accent">regex</span></span>
+    </a>
+    <span class="course-tag">TP JavaScript · Validation de formulaires</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> Un petit pas dans le monde des motifs</p>
+      <h1 id="page-title">Les regex, <span>ça devient clair.</span></h1>
+      <p class="intro-copy">
+        Une expression régulière décrit la forme attendue d'un texte. Ici, elle vérifie
+        les informations avant d'ajouter un étudiant au tableau.
+      </p>
+
+      <div class="regex-notes" aria-label="Exemples de règles de validation">
+        <article class="note">
+          <span class="note-icon note-lilac" aria-hidden="true">Aa</span>
+          <div><strong>Nom complet</strong><code>deux mots, initiales majuscules</code></div>
+        </article>
+        <article class="note">
+          <span class="note-icon note-peach" aria-hidden="true">@</span>
+          <div><strong>Adresse e-mail</strong><code>nom@domaine.extension</code></div>
+        </article>
+        <article class="note">
+          <span class="note-icon note-mint" aria-hidden="true">0–20</span>
+          <div><strong>Notes</strong><code>un nombre compris entre 0 et 20</code></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Formulaire et liste des étudiants">
+      <form id="studentForm" class="card form-card" novalidate>
+        <div class="card-heading">
+          <div>
+            <p class="card-kicker">À toi de jouer</p>
+            <h2>Ajouter un étudiant</h2>
+          </div>
+          <span class="heading-sticker" aria-hidden="true">✿</span>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field">
+            <label for="nomComplet">Nom complet</label>
+            <input type="text" id="nomComplet" placeholder="Ex. Lina Amrani" autocomplete="name" aria-describedby="err-nomComplet">
+            <span class="field-error" id="err-nomComplet"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Adresse e-mail</label>
+            <input type="text" id="email" placeholder="lina@exemple.ma" autocomplete="email" aria-describedby="err-email">
+            <span class="field-error" id="err-email"></span>
+          </div>
+
+          <div class="field">
+            <label for="matiere">Matière</label>
+            <input type="text" id="matiere" placeholder="Ex. Développement web" aria-describedby="err-matiere">
+            <span class="field-error" id="err-matiere"></span>
+          </div>
+
+          <div class="field">
+            <label for="coefficient">Coefficient</label>
+            <input type="text" id="coefficient" inputmode="numeric" placeholder="Ex. 2" aria-describedby="err-coefficient">
+            <span class="field-error" id="err-coefficient"></span>
+          </div>
+
+          <div class="field">
+            <label for="note1">Contrôle 1 <span>(sur 20)</span></label>
+            <input type="text" id="note1" inputmode="decimal" placeholder="Ex. 15.5" aria-describedby="err-note1">
+            <span class="field-error" id="err-note1"></span>
+          </div>
+
+          <div class="field">
+            <label for="note2">Contrôle 2 <span>(sur 20)</span></label>
+            <input type="text" id="note2" inputmode="decimal" placeholder="Ex. 17" aria-describedby="err-note2">
+            <span class="field-error" id="err-note2"></span>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <p id="globalMsg" class="form-message" role="status" aria-live="polite"></p>
+          <button type="submit" class="submit-button">
+            Ajouter au tableau <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">♡</span> Les données restent dans ce navigateur.</p>
+      </form>
+
+      <section class="card table-card" aria-labelledby="students-title">
+        <div class="card-heading table-heading">
+          <div>
+            <p class="card-kicker">Ton petit récap</p>
+            <h2 id="students-title">Étudiants ajoutés <span class="table-sparkle" aria-hidden="true">✦</span></h2>
+          </div>
+          <span class="table-hint">Moyenne des deux contrôles</span>
+        </div>
+
+        <div class="table-scroll">
+          <table id="studentsTable">
+            <thead>
+              <tr>
+                <th scope="col">Nom</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Matière</th>
+                <th scope="col">Contrôle 1</th>
+                <th scope="col">Contrôle 2</th>
+                <th scope="col">Coeff.</th>
+                <th scope="col">Moyenne</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+          <p id="emptyState" class="empty-state">
+            <span aria-hidden="true">✿</span>
+            <strong>Le tableau est tout neuf.</strong>
+            <span>Ajoute un étudiant pour voir la magie des regex.</span>
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <footer class="page-footer">
+      <span>Fait avec curiosité et quelques caractères spéciaux.</span>
+      <span class="footer-pattern" aria-hidden="true">^ · $ · [] · +</span>
+    </footer>
+  </main>
+</body>
+</html>
